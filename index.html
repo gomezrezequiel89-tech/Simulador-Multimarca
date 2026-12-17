@@ -171,11 +171,15 @@ body{background:var(--bg);color:var(--ink);font-family:'Syne',sans-serif;min-hei
 @media (max-width:680px){
   .metrics{grid-template-columns:repeat(2,1fr);}
   .toolbar{grid-template-columns:1fr;}
-  .table-header,.product-row,.total-row{grid-template-columns:1fr 100px 100px;}
-  .table-header span:nth-child(2),
-  .product-row .cell-center:first-of-type,
-  .table-header span:nth-child(3),
-  .product-row .cell-net-price{display:none;}
+  .table-header{display:none;}
+  .total-row{grid-template-columns:1fr 100px 100px;}
+  .product-row{grid-template-columns:1fr 1fr;gap:6px 12px;padding:.8rem 1rem;}
+  .product-row .prod-info{grid-column:1/-1;}
+  .product-row .js-list-price,.product-row .js-net-price{text-align:left;font-size:.74rem;}
+  .product-row .js-list-price::before{content:"Lista: ";color:var(--ink3);}
+  .product-row .js-net-price::before{content:"Con dto.: ";color:var(--ink3);font-weight:400;}
+  .product-row .qty-input-wrap{grid-column:1;}
+  .product-row .js-subtotal{grid-column:2;text-align:right;}
   .total-label{grid-column:1/2;}
   .total-cajas{grid-column:2;}
   .total-usd{grid-column:3;}
